@@ -1,0 +1,155 @@
+/* Color Palette: */
+/* Primary Blue (for buttons, emphasis): #5C6BC0 (Indigo 400-500) */
+/* Light Blue (for background): #E8EAF6 (Indigo 50) */
+/* Dark Text: #37474F (Blue Grey 800) */
+/* Medium Text: #546E7A (Blue Grey 600) */
+/* Form Background: #FFFFFF (White) */
+/* Border Color: #CFD8DC (Blue Grey 100) */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #E8EAF6; /* Very light blue background */
+    display: flex;
+    justify-content: center; /* Horizontally centers the flex item */
+    align-items: center; /* Vertically centers the flex item */
+    min-height: 100vh; /* Ensures the body takes at least the full viewport height */
+    margin: 0;
+    line-height: 1.6;
+}
+
+.register-container {
+    background-color: #FFFFFF; /* White background for the form box */
+    padding: 40px; /* Increased padding for more breathing room */
+    border-radius: 12px; /* More rounded corners */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* More prominent shadow */
+    width: 380px; /* Specific width for the registration form */
+    max-width: 90%; /* Ensures responsiveness on smaller screens */
+    text-align: center;
+    border: 1px solid #CFD8DC; /* Subtle border */
+    margin: 20px auto; /* Adds some margin for small screens, auto centers horizontally */
+}
+
+h2 {
+    margin-bottom: 30px;
+    color: #37474F;
+    font-size: 2.2em;
+    font-weight: 600;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #546E7A;
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="password"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #CFD8DC;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1em;
+    color: #37474F;
+    background-color: #F8FAFC;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input[type="text"]:focus,
+.input-group input[type="email"]:focus,
+.input-group input[type="password"]:focus {
+    border-color: #5C6BC0;
+    box-shadow: 0 0 0 3px rgba(92, 107, 192, 0.2);
+    outline: none;
+}
+
+button[type="submit"] {
+    background-color: #5C6BC0;
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 700;
+    width: 100%;
+    margin-top: 30px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    letter-spacing: 0.5px;
+}
+
+button[type="submit"]:hover {
+    background-color: #3F51B5;
+    transform: translateY(-2px);
+}
+
+button[type="submit"]:active {
+    background-color: #303F9F;
+    transform: translateY(0);
+}
+
+/* Styling for Django Messages */
+.messages {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+}
+
+.messages li { /* Django messages are typically rendered as LIs in a UL */
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    text-align: left;
+    border: 1px solid transparent;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Specific styling for different message types */
+.messages li.info {
+    background-color: #E0F2F7; /* Light cyan */
+    color: #00838F; /* Dark cyan */
+    border-color: #B2EBF2;
+}
+
+.messages li.success {
+    background-color: #E8F5E9; /* Light green */
+    color: #2E7D32; /* Dark green */
+    border-color: #C8E6C9;
+}
+
+.messages li.warning {
+    background-color: #FFFDE7; /* Very light yellow */
+    color: #FF8F00; /* Dark orange/yellow */
+    border-color: #FFF9C4;
+}
+
+.messages li.error {
+    background-color: #FFEBEE; /* Light red */
+    color: #D32F2F; /* Dark red */
+    border-color: #FFCDD2;
+}
+
+.form-footer {
+    margin-top: 25px;
+    font-size: 0.9em;
+    color: #546E7A;
+}
+
+.form-footer a {
+    color: #5C6BC0;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}

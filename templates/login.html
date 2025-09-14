@@ -1,0 +1,42 @@
+
+{% load static %} {# This line is crucial for Django to handle static files like CSS #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    {# Link to your CSS file using Django's static tag #}
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/login.css' %}">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+
+        {# Django Messages Display Area #}
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    {# message.tags typically includes 'info', 'success', 'warning', 'error' for styling #}
+                    <li {% if message.tags %} class="{{ message.tags }}"{% endif %}>
+                        {{ message }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form action="login" method="POST">
+            {% csrf_token %} {# Django requires this for all POST forms for security #}
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>
